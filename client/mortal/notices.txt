@@ -1,0 +1,31 @@
+四人南本地策略模块 · 2026-12-20
+
+Mortal / libriichi
+https://github.com/Equim-chan/Mortal
+https://github.com/Equim-chan/Mortal/tree/0cff2b52982be5b1163aa9a62fb01f03ce91e0d2
+AGPL-3.0-or-later. See mortal/Mortal-LICENSE.txt.
+The Mortal community checkpoints are separate from the original author's hosted model.
+WebAssembly encoder from lietxia/my_mortal, used as published.
+https://github.com/lietxia/my_mortal/tree/f2dc4603d3fed49727be0ba053d7ffa93de67891
+step4/public/wasm/mortal_wasm_bg.wasm is used as encoder.wasm.
+The portable setup fetches this file from the upstream repository.
+
+Mortal V4 582500
+https://huggingface.co/Yuchen1457/mortal-582500/tree/7386c9f5c751a3ea75efea99737cef5a5ef950f1
+Mortal V4 298k
+https://huggingface.co/VoidShine/mortal-298k/tree/dbbea7e3d34f99ec43fc4834ab7f2aaaed70b6ee
+AGPL-3.0. See mortal/Mortal-LICENSE.txt.
+Inference conversion by this project on 2026-12-20. Original training state omitted.
+Each graph uses only the indicated checkpoint's neural network parameters.
+The CPU inference graph is based on the S42 ONNX export identified below.
+The 40 second batch normalizations were folded into the preceding convolutions.
+
+Mortal-S42 by haor, S42.8k; ONNX export by xzhe121
+https://huggingface.co/haor/Mortal-S42
+https://huggingface.co/xzhe121/Mortal-S42-onnx/tree/2f7ad48bc29dadd9805b1897f3c5b97b76c0d41a
+Weights Apache-2.0. See mortal/S42-LICENSE.txt and mortal/S42-NOTICE.txt.
+Graph traced from Mortal model.py, AGPL-3.0-or-later. S42 model.onnx unchanged.
+
+ONNX Runtime 1.24.3, onnxruntime-node and onnxruntime-common
+https://github.com/microsoft/onnxruntime/tree/v1.24.3
+MIT. See mortal/ORT-LICENSE.txt and mortal/ORT-ThirdPartyNotices.txt.

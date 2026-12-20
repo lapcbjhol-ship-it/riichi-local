@@ -1,0 +1,36 @@
+{
+  "default": "582500",
+  "models": {
+    "582500": {
+      "label": "Mortal V4 582500",
+      "sha": "db2a2f301e9760c8d0229a8a13456ac57ebf2e76d667c22d2dd100e0b528eb27"
+    },
+    "mix50": {
+      "label": "五五混合（原版 + 582500）",
+      "model": "582500"
+    },
+    "298k": {
+      "label": "Mortal V4 298k",
+      "sha": "c3281437092ae1cd63530ec1c9bee885ae87001f42afe39e4cc6d3dc5fc383ce"
+    },
+    "s42": {
+      "label": "Mortal S42.8k",
+      "sha": "30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4"
+    },
+    "classic": {
+      "label": "原版综合攻守（国士检查）"
+    }
+  },
+  "runtime": {
+    "encoder.wasm": "c6cfac5a374ed7f2441aa97e04075e2390b487810cee89ff15c8c6bb127b1a61",
+    "onnxruntime_binding.node": "32a61411861578b3e0988e669e9d9a474cc1436369269df0a4e23765cbe9e75a",
+    "onnxruntime.dll": "4bc168111012971ae1ffef36c1f29c06b026d17e9063bd17f6390359fbe32a84"
+  },
+  "notices": {
+    "Mortal-LICENSE.txt": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "S42-LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "S42-NOTICE.txt": "23724aa97bcab1e29695616c0a0ac1bdd1b28517751211c4766b9a8ea0dbf9a9",
+    "ORT-LICENSE.txt": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+    "ORT-ThirdPartyNotices.txt": "0e07b95f3a8d6230037707c5c4a2b554d12c4cb67369669ac255635528ffcee2"
+  }
+}

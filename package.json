@@ -1,0 +1,44 @@
+{
+  "name": "riichi-local",
+  "version": "1.0.0",
+  "description": "四风牌室 · 本地日麻自战、复盘与 Windows 四人南助手",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "pack:windows": "node client/build.js --portable && node client/build.js --ranked --portable && python -I -B windows/pack.py",
+    "test:windows": "node --test windows/launcher.test.cjs",
+    "test": "node --test test/engine.test.js test/practice.test.js client/feed.test.js client/match.test.js client/streak.test.js client/ranked.test.js client/silver-east.test.js client/mortal/mix.test.js client/sanma/sanma.test.js windows/launcher.test.cjs",
+    "prepare:sanma": "python -I -B client/sanma/prepare.py",
+    "test:sanma": "node client/build.js --stage --silver-sanma && node --test client/sanma/sanma.test.js && node client/sanma/replay.cjs",
+    "build:client": "node client/build.js",
+    "pack:client": "node client/build.js --zip",
+    "build:ranked": "node client/build.js --ranked",
+    "pack:ranked": "node client/build.js --ranked --zip",
+    "prepare:mortal": "python -B client/mortal/prepare.py",
+    "test:mortal": "node client/build.js --stage --ranked && node --test client/mortal/actions.test.js client/mortal/mix.test.js && node client/verify-package.cjs --ranked && node client/verify-package.cjs --mix && node client/mortal/verify-selection.cjs",
+    "test:ranked": "node client/build.js --stage --ranked && node client/verify-package.cjs --ranked && node client/replay.cjs --ranked",
+    "test:desktop": "node client/build.js --stage --ranked && node client/verify-desktop.cjs",
+    "check:ranked": "node client/verify-ranked.cjs",
+    "test:client": "node client/replay.cjs",
+    "test:report": "node client/report-test.cjs",
+    "test:package": "node client/build.js --stage && node client/verify-package.cjs",
+    "check:hanchan": "node client/verify-match.cjs",
+    "test:browser": "node test/browser.cjs",
+    "test:adapter": "node test/practice-replay.cjs",
+    "batch": "node cli.js",
+    "review": "node review.js"
+  },
+  "dependencies": {
+    "@kobalab/majiang-ai": "1.3.0",
+    "@kobalab/majiang-core": "1.4.1",
+    "onnxruntime-common": "1.24.3",
+    "onnxruntime-node": "1.24.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}
