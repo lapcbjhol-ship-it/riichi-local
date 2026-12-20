@@ -8,6 +8,8 @@
 
 - 从 [GitHub Releases](https://github.com/lapcbjhol-ship-it/riichi-local/releases/tag/v1.0.0) 下载 `riichi-local-win-x64.zip` 并解压。双击根目录 `riichi.cmd` 或在 PowerShell 运行 `.\riichi.cmd setup`。
 - 从 Git 下载源码时，在仓库根目录同样运行 `.\riichi.cmd setup`。它会下载同版本 ZIP，使用 `windows/release.sha256` 校验，安装到 `dist/win-v1.0.0`。若已手动下载 ZIP，也可以直接将它放在 `riichi.cmd` 旁边。两种方式都可从原入口运行后续命令。
+- 主分支的安装入口支持断点续传。下载中断后保留 `dist` 里的 `.zip.part`，回到同一目录再运行 `.\riichi.cmd setup`。下载器会显示续传位置，校验完整 ZIP 后才解压。手动放在根目录的 ZIP 会优先使用并保留。
+- 下载便携包时优先遵循 `HTTPS_PROXY` 或 `ALL_PROXY`。若两者都未设置，安装器会尝试使用 Windows 已配置的本机 HTTP 代理。该设置只用于当前下载进程，不写入系统配置。
 - 发行包内有固定版本的 Node.js、ONNX Runtime CPU、三款公开四麻模型、模式切换工具、人机版和离线页面。首次安装会从[作者仓库](https://github.com/lietxia/my_mortal/tree/f2dc4603d3fed49727be0ba053d7ffa93de67891/step4/public/wasm)下载编码器。安装完成后，本地推理和自检无需联网。
 - 离线准备时，把 ZIP 和[原版编码器](https://raw.githubusercontent.com/lietxia/my_mortal/f2dc4603d3fed49727be0ba053d7ffa93de67891/step4/public/wasm/mortal_wasm_bg.wasm)带到目标机。先执行 `$env:RIICHI_ENCODER_FILE = 'D:\Downloads\mortal_wasm_bg.wasm'`，再执行 `.\riichi.cmd setup`。编码器必须为 879,599 字节，SHA-256 为 `c6cfac5a374ed7f2441aa97e04075e2390b487810cee89ff15c8c6bb127b1a61`。
 
